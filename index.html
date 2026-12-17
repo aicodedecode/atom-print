@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATom Print — free ID card print sheets</title>
+<meta name="description" content="Print any ID card front and back at true card size on one A4 sheet. Aadhaar, PAN, voter ID or any card. Auto-fit framing, rotate and zoom, cut guides, print to PDF or PNG. Free, no uploads, no tracking.">
+<meta property="og:title" content="ATom Print — two sides. One sheet. True size.">
+<meta property="og:description" content="Aadhaar, PAN or voter ID, front and back on one A4 page at true card size. Free, in your browser, photos never leave your device.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='12' fill='%23e6b450' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--panel:rgba(255,255,255,.03);--panel2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--line2:rgba(230,180,80,.35);--text:#ece9e2;--muted:#9b968b;--dim:#6d6960;--accent:#e6b450}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:13px 0;background:rgba(10,11,14,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent)}
+.pow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.5px}
+.hero{padding:40px 0 6px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;font-weight:700;line-height:1.12}
+h1 i{font-style:italic;color:var(--accent);font-weight:500}
+.hero p{color:var(--muted);max-width:660px;margin-top:8px;font-size:14.5px}
+.main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:26px;align-items:start;padding:26px 0 60px}
+@media(max-width:940px){.main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.panel h3{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12.5px;cursor:pointer;transition:.2s}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.on{background:var(--accent);color:#161206;border-color:var(--accent);font-weight:600}
+.sidebox{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+.sidebox+.sidebox{margin-top:10px}
+.sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sidehead span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;transition:.2s}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12px;padding:6px 10px}
+.ib:hover{border-color:var(--line2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600;border:0}
+.btn.p{background:var(--accent);color:#161206}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.g:hover{border-color:var(--line2)}
+input[type=range]{width:110px;accent-color:var(--accent);vertical-align:middle}
+input[type=file]{display:none}
+label.up{background:var(--accent);color:#161206;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer}
+.thumb{width:64px;height:40px;border-radius:6px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.opt:last-child{border-bottom:0}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--muted);font-size:12px;padding:6px 12px}
+.seg button.on{background:var(--accent);color:#161206;font-weight:600}
+.sheetwrap{overflow:hidden;border-radius:8px}
+#sheet{position:relative;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.45);transform-origin:top left}
+#sheet.land{width:297mm;min-height:210mm}
+#sheet.port{width:210mm;min-height:297mm}
+.slot{position:absolute;width:85.6mm;height:54mm;overflow:hidden;background:#fff}
+.slot img{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none;user-select:none;-webkit-user-drag:none}
+.slot.guide{outline:1px dashed rgba(0,0,0,.45);outline-offset:0}
+.slot .cap{position:absolute;bottom:1px;right:3px;font-size:8px;color:rgba(0,0,0,.35);font-family:'JetBrains Mono',monospace;z-index:2;pointer-events:none}
+.tip{font-size:12px;color:var(--dim);margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent);color:#161206;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+footer{border-top:1px solid var(--line);padding:24px 0 46px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
+#pagetype{display:none}
+@media print{
+  body{background:#fff}
+  .wrap>*{display:none!important}
+  header,.no-print,.toast{display:none!important}
+  .main{display:block!important;padding:0}
+  .col-preview{display:block!important}
+  .panel{display:none!important}
+  #sheet{box-shadow:none;transform:none!important;position:static}
+  #sheetwrap{overflow:visible}
+  .slot.guide{outline:1px dashed rgba(0,0,0,.45)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="mark">AP</span><span>ATom Print</span></div>
+  <span class="pow">powered by profitai.in</span>
+</header>
+
+<div class="hero">
+  <h1>Two sides. One sheet.<br><i>True card size.</i></h1>
+  <p>Print any ID card, front and back, at the exact card size on one A4 page. Your photos stay in this tab.</p>
+</div>
+
+<div class="main">
+  <div class="col-controls no-print">
+    <div class="panel">
+      <h3>Card</h3>
+      <div class="chips" id="presets">
+        <span class="chip on" data-p="Aadhaar">Aadhaar</span>
+        <span class="chip" data-p="PAN">PAN</span>
+        <span class="chip" data-p="Voter ID">Voter ID</span>
+        <span class="chip" data-p="Card">Other card</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Front photo</h3>
+      <div class="sidebox" id="box-front">
+        <div class="sidehead"><span id="fname">Sample loaded</span><button class="ib" data-reset="front">Reset</button></div>
+        <div class="row">
+          <label class="up" for="up-front">Upload photo</label>
+          <input type="file" id="up-front" accept="image/*">
+          <button class="ib" data-rot="front,-90">⟲</button>
+          <button class="ib" data-rot="front,90">⟳</button>
+          <input type="range" data-zoom="front" min="0.5" max="3" step="0.05" value="1">
+        </div>
+      </div>
+      <h3 style="margin-top:16px">Back photo</h3>
+      <div class="sidebox" id="box-back">
+        <div class="sidehead"><span id="bname">Sample loaded</span><button class="ib" data-reset="back">Reset</button></div>
+        <div class="row">
+          <label class="up" for="up-back">Upload photo</label>
+          <input type="file" id="up-back" accept="image/*">
+          <button class="ib" data-rot="back,-90">⟲</button>
+          <button class="ib" data-rot="back,90">⟳</button>
+          <input type="range" data-zoom="back" min="0.5" max="3" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Sheet</h3>
+      <div class="opt"><span>Layout</span>
+        <div class="seg" id="seg-pairs"><button data-v="1" class="on">1 pair</button><button data-v="2">2 pairs</button></div>
+      </div>
+      <div class="opt"><span>Orientation</span>
+        <div class="seg" id="seg-orient"><button data-v="portrait" class="on">Portrait</button><button data-v="landscape">Landscape</button></div>
+      </div>
+      <div class="opt"><span>Cut guides</span>
+        <div class="seg" id="seg-guides"><button data-v="1" class="on">On</button><button data-v="0">Off</button></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn p" id="print">Print / Save PDF</button>
+        <button class="btn g" id="png">Download PNG</button>
+      </div>
+      <p class="tip">In the print dialog set scale to <b>100% (actual size)</b>, not fit-to-page, so the card prints at true size.</p>
+    </div>
+  </div>
+  <div class="col-preview">
+    <div class="sheetwrap" id="sheetwrap"><div class="sheet port" id="sheet"></div></div>
+    <p class="tip no-print">Drag a card to reposition the photo. A sample card is loaded so you can see the layout before uploading anything.</p>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast">Copied</div>
+<style id="pagetype">@page{size:A4 portrait;margin:0}</style>
+
+<footer>
+  <span>Free forever. Your photos never leave your browser.</span>
+  <span>Part of <a href="https://aicodedecode.github.io/portfolio/" target="_blank" rel="noopener">ATom Tools</a> · powered by profitai.in</span>
+</footer>
+
+<script>
+var CARD_W=85.6,CARD_H=54,DPI=300,MM=DPI/25.4;
+var sides={
+  front:{img:null,rot:0,zoom:1,panx:0,pany:0,name:''},
+  back:{img:null,rot:0,zoom:1,panx:0,pany:0,name:''}
+};
+var L={pairs:1,orient:'portrait',guides:1,preset:'Aadhaar'};
+try{var s=JSON.parse(localStorage.getItem('atom_print_settings')||'null');if(s)L=Object.assign(L,s)}catch(e){}
+function saveL(){try{localStorage.setItem('atom_print_settings',JSON.stringify(L))}catch(e){}}
+
+function drawSide(ctx,S,x,y,w,h){
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+  if(S.img&&S.img.naturalWidth){
+    var k=(S.rot%180!==0),iw=S.img.naturalWidth,ih=S.img.naturalHeight;
+    var ew=k?ih:iw,eh=k?iw:ih;
+    var sc=Math.max(w/ew,h/eh)*S.zoom;
+    ctx.translate(x+w/2+S.panx*w,y+h/2+S.pany*h);
+    ctx.rotate(S.rot*Math.PI/180);
+    ctx.scale(sc,sc);
+    ctx.drawImage(S.img,-iw/2,-ih/2,iw,ih);
+  }
+  ctx.restore();
+}
+
+function slots(){
+  var W=L.orient==='portrait'?210:297,H=L.orient==='portrait'?297:210;
+  var cw=CARD_W,ch=CARD_H,g=8;
+  var out=[];
+  if(L.orient==='portrait'){
+    var y0=(H-(2*ch+g))/2;
+    if(L.pairs===1){var x0=(W-cw)/2;out.push({s:'front',x:x0,y:y0},{s:'back',x:x0,y:y0+ch+g})}
+    else{var x1=(W-(2*cw+g))/2;out.push({s:'front',x:x1,y:y0},{s:'back',x:x1,y:y0+ch+g},{s:'front',x:x1+cw+g,y:y0},{s:'back',x:x1+cw+g,y:y0+ch+g})}
+  }else{
+    var yL=(H-ch)/2;
+    if(L.pairs===1){var xr=(W-(2*cw+g))/2;out.push({s:'front',x:xr,y:yL},{s:'back',x:xr+cw+g,y:yL})}
+    else{var yr=(H-(2*ch+g))/2;var xc=(W-(2*cw+g))/2;
+      out.push({s:'front',x:xc,y:yr},{s:'back',x:xc+cw+g,y:yr},{s:'front',x:xc,y:yr+ch+g},{s:'back',x:xc+cw+g,y:yr+ch+g})}
+  }
+  return out;
+}
+
+function buildSheet(){
+  var sheet=document.getElementById('sheet');
+  sheet.className='sheet '+(L.orient==='portrait'?'port':'land');
+  sheet.innerHTML='';
+  slots().forEach(function(sl){
+    var d=document.createElement('div');d.className='slot'+(L.guides?' guide':'');
+    d.style.left=sl.x+'mm';d.style.top=sl.y+'mm';d.dataset.side=sl.s;
+    var img=document.createElement('img');img.src=sides[sl.s].img?sideSrc(sl.s):sampleSrc(sl.s);
+    img.alt='';d.appendChild(img);
+    var cap=document.createElement('span');cap.className='cap';cap.textContent=(sl.s==='front'?'FRONT':'BACK');d.appendChild(cap);
+    sheet.appendChild(d);
+  });
+  document.getElementById('pagetype').textContent='@page{size:A4 '+L.orient+';margin:0}';
+  positionImgs();fitPreview();
+}
+function sideSrc(k){return sides[k].img.src}
+function sampleSrc(k){return k==='front'?SAMPLE.front:SAMPLE.back}
+
+function positionImgs(){
+  document.querySelectorAll('.slot').forEach(function(d){
+    var S=sides[d.dataset.side];
+    var img=d.querySelector('img');
+    var iw=img.naturalWidth||1,ih=img.naturalHeight||1;
+    if(!iw||!ih)return;
+    var fw=d.clientWidth,fh=d.clientHeight;
+    var k=(S.rot%180!==0),ew=k?ih:iw,eh=k?iw:ih;
+    var sc=Math.max(fw/ew,fh/eh)*S.zoom;
+    img.style.transform='translate(calc(-50% + '+(S.panx*fw)+'px), calc(-50% + '+(S.pany*fh)+'px)) rotate('+S.rot+'deg) scale('+sc+')';
+  });
+}
+function fitPreview(){
+  var sheet=document.getElementById('sheet'),wrap=document.getElementById('sheetwrap');
+  var sc=Math.min(1,(wrap.clientWidth-4)/sheet.offsetWidth);
+  sheet.style.transform='scale('+sc+')';
+  wrap.style.height=(sheet.offsetHeight*sc+4)+'px';
+}
+
+// drag to pan
+var drag=null;
+document.getElementById('sheet').addEventListener('pointerdown',function(e){
+  var d=e.target.closest('.slot');if(!d)return;
+  drag={side:d.dataset.side,x:e.clientX,y:e.clientY,fw:d.clientWidth,fh:d.clientHeight,sx:sides[d.dataset.side].panx,sy:sides[d.dataset.side].pany};
+  e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId);
+});
+addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var S=sides[drag.side];
+  S.panx=Math.max(-.5,Math.min(.5,drag.sx+(e.clientX-drag.x)/drag.fw));
+  S.pany=Math.max(-.5,Math.min(.5,drag.sy+(e.clientY-drag.y)/drag.fh));
+  positionImgs();
+});
+addEventListener('pointerup',function(){drag=null});
+
+// uploads
+function bindUpload(id,key,nameEl){
+  document.getElementById(id).addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){var im=new Image();im.onload=function(){
+      sides[key].img=im;sides[key].rot=0;sides[key].zoom=1;sides[key].panx=0;sides[key].pany=0;
+      document.getElementById(nameEl).textContent=f.name.length>22?f.name.slice(0,20)+'…':f.name;
+      syncRange(key);buildSheet();
+    };im.src=r.result};
+    r.readAsDataURL(f);
+  });
+}
+bindUpload('up-front','front','fname');bindUpload('up-back','back','bname');
+
+document.querySelectorAll('[data-rot]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.rot.split(',');sides[p[0]].rot=(sides[p[0]].rot+ +p[1]+360)%360;positionImgs();
+})});
+document.querySelectorAll('[data-zoom]').forEach(function(r){r.addEventListener('input',function(){
+  sides[r.dataset.zoom].zoom=+r.value;positionImgs();
+})});
+function syncRange(k){document.querySelector('[data-zoom="'+k+'"]').value=sides[k].zoom}
+document.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.reset;sides[k].img=null;sides[k].rot=0;sides[k].zoom=1;sides[k].panx=0;sides[k].pany=0;
+  document.getElementById(k==='front'?'fname':'bname').textContent='Sample loaded';syncRange(k);buildSheet();
+})});
+document.querySelectorAll('#presets .chip').forEach(function(c){c.addEventListener('click',function(){
+  L.preset=c.dataset.p;document.querySelectorAll('#presets .chip').forEach(function(x){x.classList.toggle('on',x===c)});saveL();
+})});
+function bindSeg(id,key,cast){
+  var seg=document.getElementById(id);
+  seg.querySelectorAll('button').forEach(function(b){
+    b.classList.toggle('on',String(L[key])===b.dataset.v);
+    b.addEventListener('click',function(){L[key]=cast?+b.dataset.v:b.dataset.v;
+      seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});saveL();buildSheet();
+    });
+  });
+}
+bindSeg('seg-pairs','pairs',1);bindSeg('seg-orient','orient');bindSeg('seg-guides','guides',1);
+
+// sample card (clearly marked, so nothing real is ever shown)
+var SAMPLE={front:null,back:null};
+function makeSample(){
+  var w=Math.round(CARD_W*MM),h=Math.round(CARD_H*MM);
+  var f=document.createElement('canvas');f.width=w;f.height=h;var c=f.getContext('2d');
+  c.fillStyle='#fdfdfb';c.fillRect(0,0,w,h);
+  c.fillStyle='#e8842c';c.fillRect(0,0,w,Math.round(h*.17));
+  c.fillStyle='#fff';c.font='bold '+Math.round(h*.085)+'px sans-serif';c.fillText('GOVERNMENT OF SAMPLE',w*.04,h*.115);
+  c.fillStyle='#333';c.font='bold '+Math.round(h*.07)+'px sans-serif';c.fillText('SAMPLE IDENTITY CARD',w*.04,h*.30);
+  var labels=['Name','Date of birth','ID number'];var vals=['A. Sample','01.01.1990','0000 0000 0000'];
+  c.font=Math.round(h*.062)+'px sans-serif';
+  labels.forEach(function(t,i){c.fillStyle='#888';c.fillText(t,w*.04,h*(.46+i*.15));c.fillStyle='#222';c.fillText(vals[i],w*.36,h*(.46+i*.15))});
+  c.fillStyle='#e8e8e4';c.fillRect(w*.72,h*.24,w*.22,h*.42);
+  c.fillStyle='#bbb';c.beginPath();c.arc(w*.83,h*.40,h*.08,0,7);c.fill();
+  c.fillRect(w*.79,h*.47,w*.08,h*.13);
+  var sq=w*.05;c.fillStyle='#333';
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++)if((i*4+j)%3)c.fillRect(w*.72+i*sqa(),h*.70+j*sqa(),sqa(),sqa());
+  function sqa(){return w*.028}
+  c.save();c.translate(w/2,h/2);c.rotate(-.35);c.globalAlpha=.10;c.fillStyle='#000';
+  c.font='bold '+Math.round(h*.34)+'px sans-serif';c.textAlign='center';c.fillText('SAMPLE',0,h*.12);c.restore();
+  SAMPLE.front=f.toDataURL('image/png');
+  var b=document.createElement('canvas');b.width=w;b.height=h;var c2=b.getContext('2d');
+  c2.fillStyle='#fdfdfb';c2.fillRect(0,0,w,h);
+  c2.fillStyle='#e8842c';c2.fillRect(0,0,w,Math.round(h*.08));
+  c2.fillStyle='#222';c2.font='bold '+Math.round(h*.06)+'px sans-serif';c2.fillText('ADDRESS',w*.04,h*.22);
+  c2.fillStyle='#555';c2.font=Math.round(h*.055)+'px sans-serif';
+  ['123 Sample Street','Sample Town, Sample State 000000'].forEach(function(t,i){c2.fillText(t,w*.04,h*(.34+i*.11))});
+  for(var k=0;k<26;k++){c2.fillStyle=k%2?'#222':'#fff';c2.fillRect(w*.05+k*(w*.032),h*.68,w*.016,h*.14)}
+  c2.fillStyle='#a33';c2.font='bold '+Math.round(h*.07)+'px sans-serif';c2.fillText('SAMPLE - NOT A REAL DOCUMENT',w*.04,h*.95);
+  SAMPLE.back=b.toDataURL('image/png');
+}
+
+// PNG export
+function exportPNG(){
+  var land=L.orient==='landscape';
+  var W=Math.round((land?297:210)*MM),H=Math.round((land?210:297)*MM);
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  slots().forEach(function(sl){
+    drawSide(c,sides[sl.s],sl.x*MM,sl.y*MM,CARD_W*MM,CARD_H*MM);
+    if(L.guides){c.save();c.strokeStyle='rgba(0,0,0,.5)';c.setLineDash([10,8]);c.lineWidth=2;
+      c.strokeRect(sl.x*MM,sl.y*MM,CARD_W*MM,CARD_H*MM);c.restore()}
+  });
+  cv.toBlob(function(b){
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='atom-print-'+L.preset.toLowerCase().replace(/ /g,'')+'-a4.png';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+  },'image/png');
+}
+document.getElementById('png').addEventListener('click',exportPNG);
+document.getElementById('print').addEventListener('click',function(){window.print()});
+
+var toastT;function toast(){var el=document.getElementById('toast');el.textContent='Sheet downloaded';el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},1500)}
+document.getElementById('png').addEventListener('click',toast);
+
+makeSample();
+buildSheet();
+addEventListener('resize',function(){fitPreview();positionImgs()});
+</script>
+
+</body>
+</html>
