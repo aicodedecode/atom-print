@@ -1,1 +1,1 @@
-Pages enabled 2026-12-17: Source set to GitHub Actions by the owner. This marker fires the deploy workflow after Pages was enabled, because the workflow cannot create Pages on a brand-new repo by itself. Second trigger after the first deploy hit the known first-run artifact race.
+Pages enabled 2026-12-17: Source set to GitHub Actions by the owner. This marker fires the deploy workflow after Pages was enabled, because the workflow cannot create Pages on a brand-new repo by itself. Third trigger: the first two deploys hit an artifact-metadata fetch failure on GitHub's side.
